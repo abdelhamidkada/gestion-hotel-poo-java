@@ -1,12 +1,12 @@
 import java.util.Objects;
-public class Client {
+public class Client implements Comparable<Client> {
     private static int compteurId = 0;
     private int id;
     private String cin;
     private String nom;
     private String prenom;
     private String telephone;
-    private int nbNuitees;
+    private int totalNuitees;
 
     //Getters
     public int getId() {
@@ -24,8 +24,8 @@ public class Client {
     public String getTelephone(){
         return this.telephone;
     }
-    public int getnbNuitees(){
-        return this.nbNuitees;
+    public int getTotalNuitees(){
+        return this.totalNuitees ;
     }
 
     // Setters
@@ -62,7 +62,7 @@ public class Client {
         setCin(cin);
         setTelephone(telephone);
         this.id = ++compteurId;
-        this.nbNuitees = 0;
+        this.totalNuitees  = 0;
     }
     public Client(String cin, String nom, String prenom){
         this(cin, nom, prenom, "Non renseigne");
@@ -74,10 +74,10 @@ public class Client {
         this.nom = autre.nom;
         this.prenom = autre.prenom;
         this.telephone = autre.telephone;
-        this.nbNuitees = autre.nbNuitees;
+        this.totalNuitees  = autre.totalNuitees ;
     }
     @Override public String toString(){
-        return "Client #" + id + " [" + cin + " - " + nom + " " + prenom + ", tel=" + telephone+ ", nuitees=" + nbNuitees + "]";
+        return "Client #" + id + " [" + cin + " - " + nom + " " + prenom + ", tel=" + telephone+ ", nuitees=" + totalNuitees  + "]";
     }
     @Override
     public boolean equals(Object obj) {
@@ -93,4 +93,26 @@ public class Client {
         return Objects.hash(cin);
     }
 
+    void ajouterNuitees(int n) {
+        if (this.totalNuitees + n < 0) {
+            this.totalNuitees = 0;
+        } else {
+            this.totalNuitees += n;
+        }
+    }
+    @Override
+    public int compareTo(Client autre) {
+        if (autre == null) {
+            throw new IllegalArgumentException("Impossible de comparer avec un client null.");
+        }
+        int cmpNom = this.nom.compareToIgnoreCase(autre.nom);
+        if (cmpNom != 0) {
+            return cmpNom;
+        }
+        int cmpPrenom = this.prenom.compareToIgnoreCase(autre.prenom);
+        if (cmpPrenom != 0) {
+            return cmpPrenom;
+        }
+        return this.cin.compareToIgnoreCase(autre.cin);
+    }
 }
