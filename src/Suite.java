@@ -38,8 +38,8 @@ public class Suite extends Chambre implements Imprimable {
 
     // Methode Imprimable
     @Override
-    public void formaterFiche() {
-        System.out.println("Fiche de la suite : " + this.toString());
+    public String formaterFiche() {
+        return ("Fiche de la suite : " + this.toString());
     }
 
     // toString

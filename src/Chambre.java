@@ -1,10 +1,12 @@
 public abstract class Chambre {
     private static int compteurChambres = 0;
     private int numero;
-    private final double tarifBase;
+    private double tarifBase;
     private int capaciteMax;
     private boolean reservee;
-
+    public static boolean estNumeroValide(int numero) {
+        return numero >= 100;
+    }
     // Getters
     public int getNumero() { return this.numero; }
     public double getTarifBase() { return this.tarifBase; }
@@ -12,11 +14,19 @@ public abstract class Chambre {
     public boolean isReservee() { return this.reservee; }
     public static int getCompteurChambres() { return compteurChambres; }
 
+
     // Setters
     public final void setNumero(int numero) {
-        if (numero <= 0) throw new IllegalArgumentException("Le numero doit etre positif.");
+        if (!estNumeroValide(numero)) {
+            throw new IllegalArgumentException("Numero de chambre invalide.");
+        }
         this.numero = numero;
     }
+    public final void setTarifBase(double tarifBase) {
+        if (tarifBase <= 0) throw new IllegalArgumentException("Le tarif doit etre positif.");
+        this.tarifBase = tarifBase;
+    }
+
     public void setCapaciteMax(int capaciteMax) {
         if (capaciteMax <= 0) throw new IllegalArgumentException("La capacite doit etre positive.");
         this.capaciteMax = capaciteMax;
@@ -26,8 +36,7 @@ public abstract class Chambre {
     // Constructeurs
     public Chambre(int numero, double tarifBase, int capaciteMax, boolean reservee) {
         setNumero(numero);
-        if (tarifBase <= 0) throw new IllegalArgumentException("Le tarif doit etre positif.");
-        this.tarifBase = tarifBase;
+        setTarifBase(tarifBase);
         setCapaciteMax(capaciteMax);
         this.reservee = reservee;
         compteurChambres++;
@@ -48,6 +57,7 @@ public abstract class Chambre {
     public String toString() {
         return "Chambre #" + numero + " [tarif=" + tarifBase + ", capacite=" + capaciteMax + ", reservee=" + reservee + "]";
     }
+
     // Methode abstraite
     public abstract double calculerTarifNuit();
 }

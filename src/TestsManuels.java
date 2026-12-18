@@ -15,7 +15,104 @@ public class TestsManuels {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args)
+            throws ChambreOccupeeException, CapaciteDepasseeException {
+
+        System.out.println("=== Controles Partie A (Maroua : T1 a T7) ===");
+
+        // T1 : Creation et polymorphisme
+        Chambre[] chambres = {
+                new ChambreSimple(101, 2, false),
+                new ChambreDouble(201, 3, false),
+                new Suite(301, 4, false, false)
+        };
+
+        verifier("T1 - Creation et tarifs polymorphes",
+                chambres[0].calculerTarifNuit() == 500
+                        && chambres[1].calculerTarifNuit() == 900
+                        && chambres[2].calculerTarifNuit() == 1500);
+
+        // T2 : Constructeur de copie
+        ChambreSimple originale = new ChambreSimple(102, 2, true);
+        ChambreSimple copie = new ChambreSimple(originale);
+        copie.setCapaciteMax(3);
+
+        verifier("T2 - Constructeur de copie et independance",
+                originale.getCapaciteMax() == 2
+                        && copie.getCapaciteMax() == 3);
+
+        // T3 : Interface Imprimable et downcasting
+        Chambre chambre = new Suite(302, 4, true, false);
+        boolean t3Ok = false;
+
+        if (chambre instanceof Suite) {
+            Suite s = (Suite) chambre;
+            Imprimable imprimable = s;
+            t3Ok = imprimable.formaterFiche() != null;
+        }
+
+        verifier("T3 - Imprimable et instanceof", t3Ok);
+
+        // T4 : Tarif negatif
+        boolean t4Ok = false;
+
+        try {
+            ChambreSimple c = new ChambreSimple(105, 2, false);
+            c.setTarifBase(-100);
+        } catch (IllegalArgumentException e) {
+            t4Ok = true;
+        }
+
+        verifier("T4 - Tarif negatif refuse", t4Ok);
+
+        // T5 : Capacite depassee
+        HotelService serviceA = new HotelService();
+        Client client = new Client("TEST01", "Nom", "Prenom", "0600000000");
+        serviceA.inscrireClient(client);
+        serviceA.ajouterChambre(new ChambreSimple(103, 2));
+
+        boolean t5Ok = false;
+        try {
+            serviceA.reserver("TEST01", 103,
+                    LocalDate.of(2026, 12, 20),
+                    LocalDate.of(2026, 12, 22), 3);
+        } catch (CapaciteDepasseeException e) {
+            t5Ok = true;
+        } catch (ChambreOccupeeException e) {
+            // Ce n'est pas l'exception attendue.
+        }
+        verifier("T5 - Capacite depassee", t5Ok);
+
+        // T6 : Chevauchement des dates
+        serviceA.ajouterChambre(new ChambreSimple(104, 2));
+        serviceA.reserver("TEST01", 104,
+                LocalDate.of(2026, 12, 20),
+                LocalDate.of(2026, 12, 25), 1);
+        boolean t6Ok = false;
+        try {
+            serviceA.reserver("TEST01", 104,
+                    LocalDate.of(2026, 12, 23),
+                    LocalDate.of(2026, 12, 27), 1);
+        } catch (ChambreOccupeeException e) {
+            t6Ok = true;
+        } catch (CapaciteDepasseeException e) {
+            // Ce n'est pas l'exception attendue.
+        }
+        verifier("T6 - Chevauchement des dates", t6Ok);
+
+        // T7 : Numero limite
+        boolean t71k = false;
+        try {
+            new ChambreSimple(99, 2);
+        } catch (IllegalArgumentException e) {
+            t71k = true;
+        }
+        verifier("T71 - Numero 99 refuse", t71k);
+        boolean t72k = Chambre.estNumeroValide(100);
+        verifier("T72 - Numero 100 accepte", t72k);
+
+        System.out.println("\nBilan Partie A : " + reussis + " / " + total + " controles OK.");
+
         System.out.println("=== Controles Partie B (Abdelhamid : T8 a T14) ===");
 
         // T8 : creation client et unicite HashSet

@@ -28,6 +28,25 @@ public class HotelService {
         return this.chambres.get(numero);
     }
 
+    public void afficherTarifsPolymorphes() {
+        for (Chambre c : chambres.values()) {
+            System.out.println(c);
+            System.out.println("Tarif par nuit : " + c.calculerTarifNuit() + " DH");
+        }
+    }
+
+    public void afficherFichesSuites() {
+        for (Chambre c : chambres.values()) {
+            if (c instanceof Suite) {
+                Suite s = (Suite) c;
+                System.out.println(s.formaterFiche());
+            }
+        }
+    }
+    public static boolean verifierNumeroChambre(int numero) {
+        return Chambre.estNumeroValide(numero);
+    }
+
     // Clients
     public boolean inscrireClient(Client c) {
         if (c == null) {
@@ -58,34 +77,33 @@ public class HotelService {
     }
 
     // Reservations
-    public Reservation reserver(String cin, int numChambre, LocalDate debut, LocalDate fin, int nbPers) {
-        if (debut == null || fin == null || !fin.isAfter(debut)) {
-            throw new DateInvalideException("Dates de sejour invalides : dateFin doit etre strictement apres dateDebut.");
-        }
-
-        Client client = rechercherClient(cin);
-        if (client == null) {
-            throw new IllegalArgumentException("Client introuvable pour le CIN : " + cin);
-        }
-
-        Chambre chambre = rechercherChambre(numChambre);
-        if (chambre == null) {
-            throw new IllegalArgumentException("Chambre introuvable : #" + numChambre);
-        }
-
-        // A remplacer par CapaciteDepasseeException
-        if (nbPers > chambre.getCapaciteMax()) {
-            throw new IllegalArgumentException("Capacite depassee pour la chambre #" + numChambre + " (max " + chambre.getCapaciteMax() + ").");
-        }
-
-        for (Reservation r : this.reservations) {
-            if (!r.isAnnulee()
-                    && r.getChambre().getNumero() == numChambre
-                    && r.chevauche(debut, fin)) {
-                // A remplacer par ChambreOccupeeException
-                throw new IllegalStateException("Chambre #" + numChambre + " deja occupee sur cette periode.");
+    public Reservation reserver(String cin, int numChambre, LocalDate debut, LocalDate fin, int nbPers)
+        throws ChambreOccupeeException, CapaciteDepasseeException {
+            if (debut == null || fin == null || !fin.isAfter(debut)) {
+                throw new DateInvalideException("Dates de sejour invalides : dateFin doit etre strictement apres dateDebut.");
             }
-        }
+
+            Client client = rechercherClient(cin);
+            if (client == null) {
+                throw new IllegalArgumentException("Client introuvable pour le CIN : " + cin);
+            }
+
+            Chambre chambre = rechercherChambre(numChambre);
+            if (chambre == null) {
+                throw new IllegalArgumentException("Chambre introuvable : #" + numChambre);
+            }
+
+            if (nbPers <= 0 || nbPers > chambre.getCapaciteMax()) {
+                throw new CapaciteDepasseeException();
+            }
+
+            for (Reservation r : this.reservations) {
+                if (!r.isAnnulee()
+                        && r.getChambre().getNumero() == numChambre
+                        && r.chevauche(debut, fin)) {
+                    throw new ChambreOccupeeException();
+                }
+            }
 
         Reservation nouvelle = new Reservation(client, chambre, debut, fin, nbPers);
         this.reservations.add(nouvelle);
@@ -109,5 +127,12 @@ public class HotelService {
         ArrayList<Client> liste = new ArrayList<Client>(this.clients);
         Collections.sort(liste, new ComparateurClientNuitees());
         return liste;
+    }
+
+    // !!!! Rénitialiser !!!!
+    void reinitialiserEtatInterne() {
+        chambres.clear();
+        clients.clear();
+        reservations.clear();
     }
 }

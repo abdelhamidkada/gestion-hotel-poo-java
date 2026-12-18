@@ -1,3 +1,3 @@
 public interface Imprimable {
-    void formaterFiche();
+    String formaterFiche();
 }
