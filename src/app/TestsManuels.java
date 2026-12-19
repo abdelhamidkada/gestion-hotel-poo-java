@@ -1,3 +1,8 @@
+package app;
+
+import modele.*;
+import exception.*;
+import service.HotelService;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -177,6 +182,6 @@ public class TestsManuels {
         }
         verifier("T14 - Deux reservations consecutives (dFin1 == dDebut2) sans conflit", t14Ok);
 
-        System.out.println("\nBilan Partie B : " + reussis + " / " + total + " controles OK.");
+        System.out.println("\nBilan global : " + reussis + " / " + total + " controles OK.");
     }
 }

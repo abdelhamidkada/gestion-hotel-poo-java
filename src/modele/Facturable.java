@@ -1,3 +1,5 @@
+package modele;
+
 public interface Facturable {
     double TAUX_TVA = 0.20;
     double calculerMontantHT();

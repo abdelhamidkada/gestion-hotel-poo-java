@@ -1,3 +1,5 @@
+package modele;
+
 public class ChambreSimple extends Chambre {
     public static final double SUPPLEMENT_PISCINE = 50.0;
     private boolean vuePiscine;

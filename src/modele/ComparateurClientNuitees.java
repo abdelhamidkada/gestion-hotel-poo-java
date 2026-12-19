@@ -1,3 +1,5 @@
+package modele;
+
 import java.util.Comparator;
 
 public class ComparateurClientNuitees implements Comparator<Client> {

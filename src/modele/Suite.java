@@ -1,3 +1,5 @@
+package modele;
+
 public class Suite extends Chambre implements Imprimable {
     public static final double SUPPLEMENT_VIP = 300.0;
     public static final double SUPPLEMENT_SPA = 200.0;

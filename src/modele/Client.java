@@ -1,3 +1,5 @@
+package modele;
+
 import java.util.Objects;
 public class Client implements Comparable<Client> {
     private static int compteurId = 0;

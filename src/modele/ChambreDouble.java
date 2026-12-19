@@ -1,3 +1,5 @@
+package modele;
+
 public class ChambreDouble extends Chambre {
     private boolean litSepare;
     // Getter

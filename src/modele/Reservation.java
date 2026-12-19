@@ -1,7 +1,10 @@
+package modele;
+
+import exception.DateInvalideException;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-public class Reservation {
+public class Reservation implements Facturable {
     private static int compteurId = 0;
     private int id;
     private Client client;
@@ -25,7 +28,6 @@ public class Reservation {
         if (nbPersonnes <= 0) {
             throw new IllegalArgumentException("Le nombre de personnes doit etre positif.");
         }
-        // A remplacer par CapaciteDepasseeException
         if (nbPersonnes > chambre.getCapaciteMax()) {
             throw new IllegalArgumentException("Capacite depassee : max " + chambre.getCapaciteMax() + " personnes.");
         }
@@ -67,7 +69,7 @@ public class Reservation {
         return (int) ChronoUnit.DAYS.between(this.dateDebut, this.dateFin);
     }
 
-    // Facturable sera ajoute apres
+    @Override
     public double calculerMontantHT() {
         return getNbNuitees() * this.chambre.calculerTarifNuit();
     }

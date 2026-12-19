@@ -1,3 +1,8 @@
+package app;
+
+import modele.*;
+import exception.*;
+import service.HotelService;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;

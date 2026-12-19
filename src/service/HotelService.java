@@ -1,3 +1,7 @@
+package service;
+
+import modele.*;
+import exception.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;

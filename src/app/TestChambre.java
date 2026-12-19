@@ -1,3 +1,8 @@
+package app;
+
+import modele.*;
+import exception.*;
+import service.HotelService;
 public class TestChambre {
     public static void main(String[] args) {
         // Chambre Simple

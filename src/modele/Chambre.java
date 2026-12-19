@@ -1,3 +1,5 @@
+package modele;
+
 public abstract class Chambre {
     private static int compteurChambres = 0;
     private int numero;
